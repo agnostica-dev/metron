@@ -1,0 +1,6 @@
+# x/a [x/a.test]
+a/f_test.go:3:26: undefined: x
+FAIL	x/a [build failed]
+ok  	x/b	(cached)
+?   	x/c	[no test files]
+FAIL

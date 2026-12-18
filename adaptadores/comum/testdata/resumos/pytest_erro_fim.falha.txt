@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /proj/py
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 8 items
+
+test_a0.py .E                                                            [ 12%]
+test_p1.py ..                                                            [ 37%]
+test_p2.py ..                                                            [ 62%]
+test_p3.py ..                                                            [ 87%]
+test_s.py s                                                              [100%]
+
+==================================== ERRORS ====================================
+_________________________ ERROR at teardown of test_x __________________________
+
+    @pytest.fixture
+    def x():
+      yield
+>     raise Exception("1")
+E     Exception: 1
+
+test_a0.py:5: Exception
+=========================== short test summary info ============================
+ERROR test_a0.py::test_x - Exception: 1
+==================== 7 passed, 1 skipped, 1 error in 0.02s =====================

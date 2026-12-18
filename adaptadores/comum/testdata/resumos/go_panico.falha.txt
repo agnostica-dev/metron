@@ -1,0 +1,21 @@
+--- FAIL: TestF (0.00s)
+panic: 1 [recovered]
+	panic: 1
+
+goroutine 19 [running]:
+testing.tRunner.func1.2({0x5479e0, 0x5aeaf8})
+	/usr/local/go1.24.7/src/testing/testing.go:1734 +0x21c
+testing.tRunner.func1()
+	/usr/local/go1.24.7/src/testing/testing.go:1737 +0x35e
+panic({0x5479e0?, 0x5aeaf8?})
+	/usr/local/go1.24.7/src/runtime/panic.go:792 +0x132
+x/a.TestF(0xc0000a0700?)
+	/proj/go/a/f_test.go:3 +0x25
+testing.tRunner(0xc0000a0700, 0x584370)
+	/usr/local/go1.24.7/src/testing/testing.go:1792 +0xf4
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go1.24.7/src/testing/testing.go:1851 +0x413
+FAIL	x/a	0.005s
+ok  	x/b	(cached)
+?   	x/c	[no test files]
+FAIL

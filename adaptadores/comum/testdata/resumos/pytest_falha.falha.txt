@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /proj/py
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 8 items
+
+test_a0.py F                                                             [ 12%]
+test_p1.py ..                                                            [ 37%]
+test_p2.py ..                                                            [ 62%]
+test_p3.py ..                                                            [ 87%]
+test_s.py s                                                              [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test_f ____________________________________
+
+>   def test_f(): assert 0
+                  ^^^^^^^^
+E   assert 0
+
+test_a0.py:1: AssertionError
+=========================== short test summary info ============================
+FAILED test_a0.py::test_f - assert 0
+==================== 1 failed, 6 passed, 1 skipped in 0.02s ====================

@@ -1,0 +1,25 @@
+a: commands[0]> pytest -q ../fora/u
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting fora/u/test_b.py _______________________
+ImportError while importing test module '/proj/fora/u/test_b.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../fora/u/test_b.py:1: in <module>
+    import nao
+E   ModuleNotFoundError: No module named 'nao'
+=========================== short test summary info ============================
+ERROR ../fora/u/test_b.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+a: exit 2 (0.31 seconds) /proj/tx> pytest -q ../fora/u pid=5509
+a: FAIL ✖ in 0.45 seconds
+b: commands[0]> pytest -q ../py
+......s                                                                  [100%]
+6 passed, 1 skipped in 0.01s
+  a: FAIL code 2 (0.45=setup[0.14]+cmd[0.31] seconds)
+  b: OK (0.36=setup[0.11]+cmd[0.25] seconds)
+  evaluation failed :( (0.85 seconds)

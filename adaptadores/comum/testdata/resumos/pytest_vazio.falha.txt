@@ -1,0 +1,7 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /proj/py
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 7 items / 7 deselected / 0 selected
+
+============================ 7 deselected in 0.01s =============================

@@ -1,0 +1,22 @@
+
+ RUN  v5.1.2 /proj/vt
+
+ ❯ f.test.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  f.test.js [ f.test.js ]
+Error: Cannot find module './nada' imported from /proj/vt/f.test.js
+ ❯ f.test.js:1:1
+      1| import './nada'
+       | ^
+      2|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 passed (4)
+   Start at  17:38:50
+   Duration  332ms (import 35%, transform 35%, worker 19%, tests 10%, environment 1%)
+

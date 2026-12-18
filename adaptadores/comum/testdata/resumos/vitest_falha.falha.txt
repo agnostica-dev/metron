@@ -1,0 +1,21 @@
+
+ RUN  v5.1.2 /proj/vt
+
+ ❯ f.test.js (1 test | 1 failed) 4ms
+   × f 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  f.test.js > f
+Error: x
+ ❯ f.test.js:1:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 4 passed (5)
+   Start at  17:38:50
+   Duration  315ms (transform 44%, import 31%, worker 13%, tests 12%)
+

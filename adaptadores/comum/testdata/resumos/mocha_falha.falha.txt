@@ -1,0 +1,16 @@
+
+
+  ✔ a
+  ✔ b
+  1) f
+
+  2 passing (2ms)
+  1 failing
+
+  1) f:
+     Error: x
+      at Context.<anonymous> (b.js:1:19)
+      at process.processImmediate (node:internal/timers:484:21)
+
+
+

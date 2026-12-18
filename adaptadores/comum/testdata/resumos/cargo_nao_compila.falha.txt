@@ -1,0 +1,9 @@
+   Compiling rs v0.1.0 (/proj/rs)
+error[E0425]: cannot find value `x` in this scope
+ --> tests/a.rs:2:8
+  |
+2 | fn b(){x}
+  |        ^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `rs` (test "a") due to 1 previous error

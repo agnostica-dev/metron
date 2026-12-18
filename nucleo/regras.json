@@ -1,0 +1,79 @@
+{
+  "versao": "6",
+  "precos_consultados_em": "2026-12-16",
+  "fonte_precos": "https://platform.claude.com/docs/en/about-claude/pricing e https://developers.openai.com/api/docs/pricing",
+  "fontes": {
+    "anthropic": {"endereco": "https://platform.claude.com/docs/en/about-claude/pricing", "consultado_em": "2026-12-16"},
+    "openai": {"endereco": "https://developers.openai.com/api/docs/pricing", "consultado_em": "2026-12-16"}
+  },
+  "caracteres_por_token": 4,
+  "saida_gigante_tokens": 10000,
+  "saida_gigante_manter_tokens": 2500,
+  "repetido_minimo_tokens": 500,
+  "contexto_grande_tokens": 200000,
+  "cache_perdido_minimo_tokens": 2000,
+  "cache_perdido_minimo_fracao": 0.05,
+  "contexto_encolheu_fracao": 0.6,
+  "compactacao_minimo_linhas": 3,
+  "aviso": {
+    "pedidos_de_referencia": 200,
+    "contexto_longo_minimo_fracao": 0.02,
+    "pedidos_a_frente": 10,
+    "resumo_tokens": 8000,
+    "tarefas_para_seguir": 1
+  },
+  "divisao": {
+    "projecao_minima_pedidos": 10,
+    "releitura_fracao": 0.25
+  },
+  "automacao": {
+    "anormal_vezes": 5,
+    "anormal_minimo_execucoes": 5
+  },
+  "velocidade": {
+    "saida_maxima_tokens": 1000,
+    "minimo_respostas": 20,
+    "faixas_contexto_tokens": [50000, 100000, 200000]
+  },
+  "limites": {
+    "aviso_pct": 80,
+    "aviso_minutos_antes_de_acabar": 60
+  },
+  "envio": {
+    "meses_guarda": 12
+  },
+  "modelos": {
+    "claude-fable-5-2": {"fonte": "anthropic", "entrada": 8, "saida": 40, "escrita_5m": 10, "escrita_1h": 16, "leitura": 0.2, "fator_rapido": 2},
+    "claude-mythos-5-2": {"fonte": "anthropic", "entrada": 8, "saida": 40, "escrita_5m": 10, "escrita_1h": 16, "leitura": 0.2, "fator_rapido": 2},
+    "claude-fable-5-1": {"fonte": "anthropic", "entrada": 10, "saida": 50, "escrita_5m": 12.5, "escrita_1h": 20, "leitura": 0.25},
+    "claude-mythos-5-1": {"fonte": "anthropic", "entrada": 10, "saida": 50, "escrita_5m": 12.5, "escrita_1h": 20, "leitura": 0.25},
+    "claude-fable-5": {"fonte": "anthropic", "entrada": 10, "saida": 50, "escrita_5m": 12.5, "escrita_1h": 20, "leitura": 1},
+    "claude-mythos-5": {"fonte": "anthropic", "entrada": 10, "saida": 50, "escrita_5m": 12.5, "escrita_1h": 20, "leitura": 1},
+    "claude-opus-5-5": {"fonte": "anthropic", "entrada": 4, "saida": 20, "escrita_5m": 5, "escrita_1h": 8, "leitura": 0.2, "fator_rapido": 2},
+    "claude-opus-5": {"fonte": "anthropic", "entrada": 5, "saida": 25, "escrita_5m": 6.25, "escrita_1h": 10, "leitura": 0.5, "fator_rapido": 2},
+    "claude-opus-4-8": {"fonte": "anthropic", "entrada": 5, "saida": 25, "escrita_5m": 6.25, "escrita_1h": 10, "leitura": 0.5},
+    "claude-opus-4-7": {"fonte": "anthropic", "entrada": 5, "saida": 25, "escrita_5m": 6.25, "escrita_1h": 10, "leitura": 0.5},
+    "claude-opus-4-6": {"fonte": "anthropic", "entrada": 5, "saida": 25, "escrita_5m": 6.25, "escrita_1h": 10, "leitura": 0.5},
+    "claude-opus-4-5": {"fonte": "anthropic", "entrada": 5, "saida": 25, "escrita_5m": 6.25, "escrita_1h": 10, "leitura": 0.5},
+    "claude-opus-4-1": {"fonte": "anthropic", "entrada": 15, "saida": 75, "escrita_5m": 18.75, "escrita_1h": 30, "leitura": 1.5},
+    "claude-opus-4": {"fonte": "anthropic", "entrada": 15, "saida": 75, "escrita_5m": 18.75, "escrita_1h": 30, "leitura": 1.5},
+    "claude-sonnet-5-5": {"fonte": "anthropic", "entrada": 2, "saida": 10, "escrita_5m": 2.5, "escrita_1h": 4, "leitura": 0.1},
+    "claude-sonnet-5": {"fonte": "anthropic", "entrada": 2, "saida": 10, "escrita_5m": 2.5, "escrita_1h": 4, "leitura": 0.2},
+    "claude-sonnet-4-6": {"fonte": "anthropic", "entrada": 3, "saida": 15, "escrita_5m": 3.75, "escrita_1h": 6, "leitura": 0.3},
+    "claude-sonnet-4-5": {"fonte": "anthropic", "entrada": 3, "saida": 15, "escrita_5m": 3.75, "escrita_1h": 6, "leitura": 0.3},
+    "claude-sonnet-4": {"fonte": "anthropic", "entrada": 3, "saida": 15, "escrita_5m": 3.75, "escrita_1h": 6, "leitura": 0.3},
+    "claude-haiku-5-5": {"fonte": "anthropic", "entrada": 0.1, "saida": 0.5, "escrita_5m": 0.125, "escrita_1h": 0.2, "leitura": 0.01, "contexto_longo_acima": 100000, "fator_contexto_longo": 5},
+    "claude-haiku-4-5": {"fonte": "anthropic", "entrada": 1, "saida": 5, "escrita_5m": 1.25, "escrita_1h": 2, "leitura": 0.1},
+    "gpt-6.3-astra": {"fonte": "openai", "entrada": 8, "saida": 40, "escrita_5m": 10, "escrita_1h": 20, "leitura": 0.4, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6.2-astra": {"fonte": "openai", "entrada": 8, "saida": 40, "escrita_5m": 10, "escrita_1h": 20, "leitura": 0.4, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6-astra": {"fonte": "openai", "entrada": 10, "saida": 50, "escrita_5m": 12.5, "escrita_1h": 25, "leitura": 1, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6.2-sol": {"fonte": "openai", "entrada": 2, "saida": 10, "escrita_5m": 2.5, "escrita_1h": 5, "leitura": 0.1, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6.1-sol": {"fonte": "openai", "entrada": 2, "saida": 10, "escrita_5m": 2.5, "escrita_1h": 5, "leitura": 0.1, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6-sol": {"fonte": "openai", "entrada": 2, "saida": 10, "escrita_5m": 2.5, "escrita_1h": 5, "leitura": 0.2, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6.1-terra": {"fonte": "openai", "entrada": 1, "saida": 5, "escrita_5m": 1.25, "escrita_1h": 2.5, "leitura": 0.05, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-6-luna": {"fonte": "openai", "entrada": 0.1, "saida": 0.5, "escrita_5m": 0.125, "escrita_1h": 0.25, "leitura": 0.01, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-5.6-sol": {"fonte": "openai", "entrada": 4, "saida": 20, "escrita_5m": 5, "escrita_1h": 10, "leitura": 0.4, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-5.6-terra": {"fonte": "openai", "entrada": 2, "saida": 12, "escrita_5m": 2.5, "escrita_1h": 5, "leitura": 0.2, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5},
+    "gpt-5.6-luna": {"fonte": "openai", "entrada": 0.2, "saida": 1.2, "escrita_5m": 0.25, "escrita_1h": 0.5, "leitura": 0.02, "fator_rapido": 2, "minutos_cache": 30, "contexto_longo_acima": 272000, "fator_contexto_longo": 2, "fator_contexto_longo_saida": 1.5}
+  }
+}

@@ -1,0 +1,21 @@
+
+> test
+> jest
+
+FAIL ./f.test.js
+  ● f
+
+    x
+
+    > 1 | test('f',()=>{throw new Error('x')})
+        |                     ^
+      2 |
+
+      at Object.<anonymous> (f.test.js:1:21)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.18 s, estimated 1 s
+Ran all test suites.

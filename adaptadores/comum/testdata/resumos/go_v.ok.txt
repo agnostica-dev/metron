@@ -1,0 +1,9 @@
+=== RUN   TestA
+--- PASS: TestA (0.00s)
+PASS
+ok  	x/a	(cached)
+=== RUN   TestA
+--- PASS: TestA (0.00s)
+PASS
+ok  	x/b	(cached)
+?   	x/c	[no test files]

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de tokens | metron.agnostica.dev</title>
+<style>
+:root{--fundo:#f6f7f6;--papel:#fff;--texto:#1b1f1c;--suave:#59615b;--linha:#dfe3e0;--trilho:#e9edea;--verde:#1f7a4a;--lava:#e6f2eb}
+@media (prefers-color-scheme:dark){:root{--fundo:#141715;--papel:#1d211e;--texto:#eef1ef;--suave:#a6afa8;--linha:#343a36;--trilho:#2b312d;--verde:#4cb37e;--lava:#203429}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:19px;margin:0 0 4px}h3{font-size:16px;margin:0}
+p{margin:0}.marca{font-weight:600;color:var(--verde);margin-bottom:2px}.s{color:var(--suave);font-size:14px}
+section{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:20px;margin-top:20px}
+.abas{display:flex;flex-wrap:wrap;gap:8px}
+.abas button{font:inherit;font-size:15px;color:var(--texto);background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.abas button[aria-selected=true],.abas button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--papel);font-weight:600}
+button:focus-visible,.col:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+#periodos{margin-top:20px}
+.num{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:20px;align-items:end}
+.num b{display:block;font-size:26px;font-weight:600;line-height:1.2}.num div:first-child b{font-size:48px;line-height:1.05}
+.num.faixa div:first-child b{font-size:26px;line-height:1.2}.num.faixa{align-items:start}
+.dest{display:grid;gap:18px;margin-top:14px}.dest article{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding-top:16px;border-top:1px solid var(--linha)}
+.dest article:first-child{border:0;padding-top:0}.dest p{grid-column:1/-1;max-width:75ch}.dest strong{white-space:nowrap}
+.barras{display:grid;gap:14px;margin-top:14px}.barra .t{display:flex;justify-content:space-between;gap:16px}
+.trilho{height:10px;background:var(--trilho);border-radius:0 4px 4px 0;margin:4px 0}.trilho i{display:block;height:100%;background:var(--verde);border-radius:0 4px 4px 0}
+.dias{display:flex;align-items:flex-end;gap:2px;height:180px;margin-top:28px;border-bottom:1px solid var(--linha)}
+.col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;position:relative}
+.col i{width:100%;max-width:24px;background:var(--verde);border-radius:4px 4px 0 0}.col:hover i,.col:focus i{filter:brightness(1.2)}
+.col span{position:absolute;font-size:13px;white-space:nowrap;transform:translateY(-4px)}
+.eixo{display:flex;justify-content:space-between;margin-top:6px}
+#dica{position:fixed;pointer-events:none;background:var(--texto);color:var(--papel);border-radius:6px;padding:6px 10px;font-size:14px;display:none;z-index:9}
+.rola{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--suave);font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.nome{overflow-wrap:anywhere;min-width:130px}td.nome:first-child{min-width:145px}
+.mais{margin-top:12px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.rot{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--linha);border-radius:99px;font-size:13px;font-weight:400;color:var(--suave);vertical-align:middle}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}code{font-size:.93em}
+@media (max-width:720px){.num{grid-template-columns:1fr 1fr}.num div:first-child{grid-column:1/-1}.duas{grid-template-columns:1fr}.dest article{grid-template-columns:1fr}}
+@media print{body{background:#fff}.abas,.mais{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="marca">metron.agnostica.dev</p><h1>Relatório de tokens</h1><p class="s" id="sub"></p></header>
+<div class="abas" id="periodos" role="tablist" aria-label="Período"></div>
+<div id="corpo"></div>
+</main>
+<div id="dica" role="status"></div>
+<noscript><main><p>Este relatório precisa de JavaScript para ser exibido.</p></main></noscript>
+<script>
+"use strict";
+const D=/*DADOS*/null;
+const E=(t,a,...f)=>{const e=document.createElement(t);for(const k in a||{})k==="class"?e.className=a[k]:k.startsWith("on")?e.addEventListener(k.slice(2),a[k]):e.setAttribute(k,a[k]);e.append(...f.filter(x=>x!=null));return e};
+const usd=v=>"US$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const int=v=>v.toLocaleString("pt-BR");
+const tok=v=>v<0?"-"+tok(-v):v>=1e6?(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":v>=1e4?Math.round(v/1e3)+" mil":int(v);
+const pct=(v,t)=>(t?100*v/t:0).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+const qt=(n,um,varios)=>`${int(n)} ${n===1?um:varios}`;
+const dm=s=>s.slice(8,10)+"/"+s.slice(5,7);
+const $=id=>document.getElementById(id);
+let ver="tarefas";
+$("sub").textContent=`${D.agente} · gerado em ${D.gerado} · versão ${D.versao} · preços de ${D.precosEm.split("-").reverse().join("/")}`;
+
+function barras(vs,total){return E("div",{class:"barras"},...vs.map(v=>{const i=E("i");i.style.width=(total?Math.max(0,100*v.c/total):0)+"%";
+  return E("div",{class:"barra"},E("div",{class:"t"},E("span",{},v.n),E("strong",{},usd(v.c)+" · "+pct(v.c,total))),E("div",{class:"trilho"},i),E("p",{class:"s"},v.a+(v.k?` ${tok(v.k)} tokens.`:"")))}))}
+
+function dias(p){const m=Math.max(...p.dias.map(d=>d.c),0),pico=p.dias.findIndex(d=>d.c===m),g=E("div",{class:"dias",role:"img","aria-label":"Custo por dia"});
+  p.dias.forEach((d,k)=>{const i=E("i");i.style.height=(m?d.c/m*84:0)+"%";if(d.c>0)i.style.minHeight="2px";
+    const c=E("div",{class:"col",tabindex:"0","aria-label":dm(d.n)+": "+usd(d.c)},i);
+    if(m&&k===pico){const s=E("span",{},usd(d.c));s.style.bottom="84%";if(p.dias.length>8&&k<3)s.style.left="0";if(p.dias.length>8&&k>p.dias.length-4)s.style.right="0";c.append(s)}
+    const abre=()=>{const r=c.getBoundingClientRect(),t=$("dica");t.textContent=dm(d.n)+": "+usd(d.c);t.style.display="block";t.style.left=Math.min(innerWidth-t.offsetWidth-8,Math.max(8,r.left+r.width/2-t.offsetWidth/2))+"px";t.style.top=Math.max(8,r.top-8)+"px"},fecha=()=>$("dica").style.display="none";
+    for(const e of["pointerenter","focus"])c.addEventListener(e,abre);for(const e of["pointerleave","blur"])c.addEventListener(e,fecha);g.append(c)});
+  return E("div",{},g,E("div",{class:"eixo s"},E("span",{},dm(p.dias[0].n)),E("span",{},dm(p.dias[p.dias.length-1].n))))}
+
+const T={tarefas:["Tarefas","Cada pedido seu e tudo o que o agente fez para atendê-lo.",["Início","n"],["Projeto","p"],["Pedidos ao modelo","q"],["Tokens","k"],["Em contexto longo","l"],["Custo","c"]],
+ conversas:["Conversas","O custo inclui os pedidos internos do agente.",["Início","n"],["Projeto","p"],["Tarefas","t"],["Tokens","k"],["Em contexto longo","l"],["Custo","c"]],
+ projetos:["Projetos","O custo inclui os pedidos internos do agente.",["Projeto","n"],["Pedidos ao modelo","q"],["Tokens","k"],["Em contexto longo","l"],["Custo","c"]],
+ agentes:["Agentes","O custo inclui os pedidos internos do agente.",["Agente","n"],["Pedidos ao modelo","q"],["Tokens","k"],["Em contexto longo","l"],["Custo","c"]],
+ modelos:["Modelos","Sem os pedidos internos do agente.",["Modelo","n"],["Pedidos ao modelo","q"],["Tokens","k"],["Em contexto longo","l"],["Custo","c"]],
+ saidas:["Saídas de comando","Custo dos resultados de cada programa, somando a entrada na conversa e as releituras.",["Programa","n"],["Vezes","v"],["Tokens","k"],["Custo","c"]]};
+const F={n:x=>x.n,p:x=>x.p||"",q:x=>int(x.q),t:x=>int(x.t||0),v:x=>int(x.v),k:x=>tok(x.k),l:x=>pct(x.l,1),c:x=>usd(x.c),e:x=>x.e?usd(x.e):"–"};
+function tabela(p){let[,ajuda,...cols]=T[ver];if(p.economia&&["tarefas","conversas","projetos"].includes(ver))cols=[...cols,["Economia","e"]];const fonte=ver==="saidas"?{linhas:p.saidas}:p[ver],corpo=E("tbody"),b=E("button",{type:"button"}),cx=E("div",{class:"abas mais"},b);let n=0;
+  const poe=()=>{for(const x of fonte.linhas.slice(n,n+(n?50:10)))corpo.append(E("tr",{},...cols.map(([,k])=>E("td",{class:k==="n"||k==="p"?"nome":"n"},F[k](x)))));n=corpo.children.length;
+    const f=fonte.linhas.length-n;b.textContent=`Mostrar mais (${int(f)})`;cx.hidden=f<=0;cx.style.display=f<=0?"none":"";
+    if(f<=0&&fonte.resto)corpo.append(E("tr",{},E("td",{colspan:String(cols.length-1)},`Outras ${int(fonte.resto)}, de menor custo`),E("td",{class:"n",colspan:"2"},usd(fonte.restoCusto))))};
+  b.addEventListener("click",poe);poe();
+  return E("div",{},E("p",{class:"s"},ajuda),fonte.linhas.length?E("div",{class:"rola"},E("table",{},E("thead",{},E("tr",{},...cols.map(([t,k])=>E("th",{class:k==="n"||k==="p"?"":"n",scope:"col"},t)))),corpo)):E("p",{class:"mais"},"Nenhum registro no período."),cx)}
+
+const ROT={"Limites do plano":"medido","Tempo de resposta":"medido","Automações":"medido","Economia":"estimado","Extrato de economia":"estimado","Auditoria da fornecedora":"medido","Para onde vai o custo":"medido","Custo por dia":"medido","O que mais pesa":"medido","Simulação: dividir tarefas grandes":"simulado"};
+const sinal=v=>(v<0?"-":"")+usd(Math.abs(v));
+function extrato(sec,numero){const x=D.extrato,c=[["Data","d"],["Ação","a"],["Antes","x"],["Depois","y"],["Pedidos depois","q"],["Gasto para recomeçar","g"],["Saldo","c"]],f={d:l=>l.d,a:l=>l.a,x:l=>tok(l.x),y:l=>tok(l.y),q:l=>int(l.q),g:l=>usd(l.g),c:l=>sinal(l.c)};
+  const tb=E("tbody"),b=E("button",{type:"button"}),cx=E("div",{class:"abas mais"},b);let n=0;
+  const poe=()=>{for(const l of x.linhas.slice(n,n+(n?50:10)))tb.append(E("tr",{},...c.map(([,k],i)=>E("td",{class:i>1?"n":""},f[k](l)))));n=tb.children.length;const r=x.linhas.length-n;b.textContent=`Mostrar mais (${int(r)})`;cx.style.display=r<=0?"none":""};b.addEventListener("click",poe);poe();
+  return sec("Extrato de economia","Histórico completo, inclusive de conversas já apagadas do log. Cada linha é uma ação que você fez depois de um aviso.",
+   x.erro?E("p",{class:"mais"},E("b",{},"Atenção: "),x.erro):null,
+   x.total?E("div",{class:"num faixa mais"},numero(sinal(x.usd),"saldo; negativo é prejuízo"),numero(tok(x.tokens),x.tokens<0?"tokens a mais":"tokens a menos"),numero(int(x.total),x.total===1?"economia registrada":"economias registradas"),numero(int(x.dias),"dias de consumo guardados")):E("p",{class:"mais"},"Nenhuma economia registrada ainda."),
+   x.total?E("div",{class:"rola"},E("table",{},E("thead",{},E("tr",{},...c.map(([t],i)=>E("th",{class:i>1?"n":"",scope:"col"},t)))),tb)):null,cx,
+   x.n?E("p",{class:"s mais"},`${qt(x.n,"registro encadeado e assinado","registros encadeados e assinados")} desde ${x.desde}. ${x.selo} Para refazer todas as contas, rode `,E("code",{},"~/.metron/bin/metron conferir"),"."):null)}
+function automacoes(sec){const x=D.automacoes;if(!x.length&&!D.soltas)return null;const u=v=>v&&Math.abs(v)<.01?"US$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:4,maximumFractionDigits:4}):usd(v);
+  const c=[["Automação",a=>a.n],["Execuções",a=>int(a.q)],["Com sucesso",a=>int(a.ok)],["Custo",a=>u(a.c)],["Média",a=>u(a.m)],["Por sucesso",a=>a.ok?u(a.s):"–"],["Maior",a=>u(a.x)],["No mês",a=>u(a.mes)],["Impedidas",a=>int(a.imp)],["Alertas",a=>int(a.al)]];
+  return sec("Automações","Histórico completo das execuções sem ninguém na conversa.",
+   x.length?E("div",{class:"rola"},E("table",{},E("thead",{},E("tr",{},...c.map(([t],i)=>E("th",{class:i?"n":"",scope:"col"},t)))),E("tbody",{},...x.map(a=>E("tr",{},...c.map(([,f],i)=>E("td",{class:i?"n":"nome"},f(a)))))))):null,
+   D.soltas?E("p",{class:"s mais"},`Sem nome: ${u(D.soltasUsd)} em ${qt(D.soltas,"conversa","conversas")} sem tela. Para identificar, rode a automação com `,E("code",{},"rodar --nome"),"."):null)}
+function tabelaSimples(cols,xs){return E("div",{class:"rola"},E("table",{},E("thead",{},E("tr",{},...cols.map(([t,,n])=>E("th",{class:n?"n":"",scope:"col"},t)))),E("tbody",{},...xs.map(x=>E("tr",{},...cols.map(([,f,n])=>E("td",{class:n?"n":"nome"},f(x))))))))}
+function limites(sec){const jan=m=>m===10080?"Semana":m%1440===0?`${m/1440} dias`:m%60===0?`${m/60} horas`:`${m} minutos`;
+  return sec("Limites do plano","A leitura é a última que a fornecedora informou. Os bloqueios vêm do histórico completo.",
+   D.limites.length?tabelaSimples([["Agente",l=>l.a],["Janela",l=>jan(l.m)],["Usado",l=>int(Math.floor(l.p))+"%",1],["Renova em",l=>l.r,1],["No ritmo atual, acaba em",l=>l.p>=100?"esgotado":l.f||"não acaba antes de renovar",1]],D.limites):null,
+   E("p",{class:"mais"},D.nbloqueios?`Bloqueios por limite atingido: ${int(D.nbloqueios)}. Abaixo, o que foi gasto nas 5 horas anteriores a cada um.`:"Nenhum bloqueio por limite atingido no histórico."),
+   D.bloqueios.length?tabelaSimples([["Quando",b=>b.d],["Agente",b=>b.a],["Pedidos",b=>int(b.q),1],["Tokens",b=>tok(b.k),1],["Custo",b=>usd(b.c),1],["Em contexto longo",b=>pct(b.l,1),1],["Conversa que mais gastou",b=>b.p?`${b.p} (${pct(b.m,1)})`:"–"]],D.bloqueios):null,
+   D.nbloqueios>D.bloqueios.length?E("p",{class:"s mais"},`Mostra os ${D.bloqueios.length} mais recentes.`):null,
+   E("p",{class:"s mais"},D.sitLimites))}
+function velocidade(sec){const fx=f=>!f.de_tokens?`Até ${int(f.ate_tokens/1e3)} mil`:!f.ate_tokens?`Mais de ${int(f.de_tokens/1e3)} mil`:`${int(f.de_tokens/1e3)} a ${int(f.ate_tokens/1e3)} mil`,s=v=>v?v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" s":"–";
+  const ls=D.velocidades.flatMap(v=>v.faixas.filter(f=>f.segundos||f.segundos_com_cache_refeito).map(f=>({...f,m:v.modelo})));
+  return sec("Tempo de resposta","Mediana das respostas curtas no histórico completo, por tamanho do contexto. O tempo também varia com o servidor da fornecedora.",
+   ls.length?tabelaSimples([["Modelo",f=>f.m],["Contexto, em tokens",f=>fx(f)],["Tempo",f=>s(f.segundos),1],["Respostas",f=>int(f.respostas),1],["Com o cache refeito",f=>s(f.segundos_com_cache_refeito),1],["Respostas ",f=>int(f.respostas_com_cache_refeito),1]],ls):E("p",{class:"mais"},"Ainda não há respostas suficientes para comparar."))}
+function auditoria(p,sec,numero){if(!p.conferidas)return null;
+  return sec("Auditoria da fornecedora","Compara os registros da própria fornecedora entre si. Aponta divergência, mas não prova que o número é verdadeiro.",
+   E("div",{class:"num faixa mais"},numero(int(p.conferidas),"conversas comparadas"),numero(int(p.conferidas-p.divergentes),"coerentes"),numero(int(p.divergentes),"divergentes"),numero(int(p.precoConferido),"com o valor conferido pela tabela de preços")),
+   p.semConferir?E("p",{class:"s mais"},"Sem como conferir o valor: "+Object.entries(p.semConferir).map(([m,n])=>`${int(n)} (${m})`).join(", ")+"."):null)}
+
+function simula(p,sec,numero){const d=p.divisao;if(!d.tarefas_em_que_dividir_compensava)return null;
+  const min=Math.min(d.usd_economia_com_releitura,d.usd_economia_sem_releitura),max=Math.max(d.usd_economia_com_releitura,d.usd_economia_sem_releitura),sem=d.tarefas_grandes_sem_momento_seguro;
+  return sec("Simulação: dividir tarefas grandes","Nada foi alterado. O cálculo usa o que já aconteceu e desconta o custo de recomeçar.",
+   E("div",{class:"num faixa mais"},numero(d.divisoes_simuladas?(min<0?"-":"")+usd(Math.abs(min))+" a "+(max<0?"-":"")+usd(Math.abs(max)):"–",min<0?"economia simulada; negativo é prejuízo":"economia simulada"),numero(int(d.tarefas_em_que_dividir_compensava),"tarefas em que dividir compensava"),numero(int(d.tarefas_com_momento_seguro),"com momento seguro"),numero(int(sem),"sem momento seguro")),
+   E("p",{class:"s mais"},"Momento seguro é um teste aprovado ou um commit feito."+(d.das_quais_com_resultado_escondido?` Em ${qt(d.das_quais_com_resultado_escondido,"tarefa","tarefas")} sem momento seguro, o resultado do teste ficou escondido por outro comando.`:"")+" O menor valor supõe que 25% do conteúdo precise ser lido de novo."))}
+
+function mostrar(i){const p=D.periodos[i],c=$("corpo");[...$("periodos").children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  if(!p.pedidos){c.replaceChildren(E("section",{},E("p",{},"Não há uso registrado neste período.")));return}
+  const numero=(v,t)=>E("div",{},E("b",{},v),E("span",{class:"s"},t)),sec=(t,s,...f)=>E("section",{},E("h2",{},t,ROT[t]?E("span",{class:"rot"},ROT[t]):null),s?E("p",{class:"s"},s):null,...f);
+  const firme=p.firme.reduce((a,v)=>a+v.c,0),est=p.estimado.reduce((a,v)=>a+v.c,0);
+  const caixa=E("div"),escolhas=E("div",{class:"abas",role:"group","aria-label":"Detalhar por"},...Object.keys(T).filter(k=>k!=="agentes"||p.agentes.linhas.length).map(k=>E("button",{type:"button","data-k":k,onclick:()=>{ver=k;pinta()}},T[k][0])));
+  if(ver==="agentes"&&!p.agentes.linhas.length)ver="tarefas";
+  const pinta=()=>{[...escolhas.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===ver));caixa.replaceChildren(tabela(p))};pinta();
+  const notas=[`Os valores usam o preço público da API. Para quem usa assinatura, indicam consumo, não a fatura.`,
+   `Conversas conferidas com o custo registrado pelo próprio agente: ${int(p.conferidas)} de ${int(p.nconversas)}.`+(p.conferidas?` Em ${int(p.iguais)}, o valor é idêntico. Nas demais, a diferença aparece como pedidos internos.`:"")];
+  if(p.semRegistro)notas.push(`Em ${qt(p.semRegistro,"conversa","conversas")}, não há como calcular os pedidos internos, por início anterior ao período ou registro incompleto. O custo pode ser um pouco maior.`);
+  if(p.acima)notas.push(`Atenção: em ${qt(p.acima,"conversa","conversas")}, a medição ficou acima do custo registrado pelo agente.`);
+  for(const m in p.semPreco)notas.push(`Modelo sem preço na tabela, fora do custo: ${m} (${int(p.semPreco[m])} pedidos).`);
+  if(p.diasFora)notas.push(`O gráfico mostra os últimos 60 dias. ${int(p.diasFora)} dias anteriores com uso entram só nos totais.`);
+  notas.push(...(D.avisos||[]).map(a=>"Aviso de leitura: "+a));
+  c.replaceChildren(
+   E("section",{class:"num"},numero(usd(p.total),"custo equivalente na API"),numero(int(p.ntarefas),"tarefas"),numero(int(p.nconversas),"conversas"),numero(usd(p.total/Math.max(1,p.ntarefas)),"custo médio por tarefa")),
+   sec("Economia","Estimativa ainda não calibrada por teste comparativo. Já desconta o custo de resumir e recomeçar.",p.emitidos||p.economia?E("div",{class:"num mais"},p.economia<0?numero(usd(-p.economia),"gastos a mais: a limpeza ainda não se pagou"):numero(usd(p.economia),`economizados, ${pct(p.economia,p.total+p.economia)} do que seria gasto`),numero(tok(Math.abs(p.tokEconomia)),p.tokEconomia<0?"tokens a mais":"tokens a menos"),numero(int(p.emitidos),p.emitidos===1?"aviso emitido":"avisos emitidos"),numero(int(p.seguidos),p.seguidos===1?"aviso seguido":"avisos seguidos")):E("p",{class:"mais"},"Nenhum aviso emitido no período."),E("p",{class:"s mais"},D.situacao)),
+   extrato(sec,numero),
+   auditoria(p,sec,numero),
+   limites(sec),
+   velocidade(sec),
+   automacoes(sec),
+   sec("O que mais pesa","Os itens podem se sobrepor e não devem ser somados.",p.destaques.length?E("div",{class:"dest"},...p.destaques.map(d=>E("article",{},E("h3",{},d.titulo),E("strong",{},usd(d.usd)),E("p",{},d.oque),E("p",{},E("b",{},"O que pode ser feito: "),d.fazer)))):E("p",{class:"mais"},"Nenhum ponto de atenção no período.")),
+   sec("Para onde vai o custo","",barras(p.partes,p.total)),
+   p.dias.length>1?sec("Custo por dia","Sem os pedidos internos do agente, que não têm data no registro.",dias(p)):null,
+   sec("Custo evitável",`Entre ${pct(firme,p.total)} e ${pct(firme+est,p.total)} do custo.`,E("div",{class:"duas mais"},E("div",{},E("h3",{},"Comprovado no log"),barras(p.firme,p.total)),E("div",{},E("h3",{},"Estimado, no máximo"),barras(p.estimado,p.total)))),
+   simula(p,sec,numero),
+   sec("Detalhes","",E("div",{class:"mais"},escolhas),E("div",{class:"mais"},caixa)),
+   sec("Como ler estes números","",E("ul",{},...notas.map(n=>E("li",{},n)))))}
+c0:{D.periodos.forEach((p,i)=>$("periodos").append(E("button",{type:"button",role:"tab",onclick:()=>mostrar(i)},p.nome)));mostrar(D.periodos[2].pedidos?2:3)}
+</script>
+</body>
+</html>

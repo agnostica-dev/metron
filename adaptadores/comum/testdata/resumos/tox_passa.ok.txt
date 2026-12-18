@@ -1,0 +1,10 @@
+a: commands[0]> pytest -q ../py
+......s                                                                  [100%]
+6 passed, 1 skipped in 0.01s
+a: OK ✔ in 0.28 seconds
+b: commands[0]> pytest -q ../py
+......s                                                                  [100%]
+6 passed, 1 skipped in 0.01s
+  a: OK (0.28=setup[0.03]+cmd[0.25] seconds)
+  b: OK (0.27=setup[0.01]+cmd[0.26] seconds)
+  congratulations :) (0.58 seconds)

@@ -1,0 +1,14 @@
+..F
+======================================================================
+FAIL: test_a (test_b.A.test_a)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/proj/py/u/test_b.py", line 3, in test_a
+    def test_a(self): self.fail()
+                      ~~~~~~~~~^^
+AssertionError: None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,27 @@
+
+Running 3 tests using 1 worker
+
+(node:4942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 a.spec.js:1:42 › a (1ms)
+  ✓  2 a.spec.js:1:59 › b (0ms)
+  ✘  3 b.spec.js:1:50 › f (0ms)
+(node:4953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 b.spec.js:1:50 › f (retry #1) (1ms)
+
+
+  1) b.spec.js:1:50 › f ────────────────────────────────────────────────────────────────────────────
+
+    Error: x
+
+    > 1 | const {test}=require('@playwright/test');let n=0;test('f',({},i)=>{if(!i.retry)throw new Error('x')})
+        |                                                                                      ^
+      2 |
+        at /proj/pw/b.spec.js:1:86
+
+    Error Context: ../test-results/b-f/error-context.md
+
+  1 flaky
+    b.spec.js:1:50 › f ─────────────────────────────────────────────────────────────────────────────
+  2 passed (738ms)

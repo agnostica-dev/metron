@@ -1,0 +1,18 @@
+FAIL ./f.test.js
+  ● Test suite failed to run
+
+    Cannot find module './nada' from 'f.test.js'
+
+    > 1 | require('./nada')
+        | ^
+      2 |
+
+      at Resolver._throwModNotFoundError (../node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (f.test.js:1:1)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        0.171 s, estimated 1 s
+Ran all test suites.

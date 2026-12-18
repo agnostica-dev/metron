@@ -1,0 +1,20 @@
+..E
+======================================================================
+ERROR: test_b (unittest.loader._FailedTest.test_b)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_b
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/proj/py/u/test_b.py", line 1, in <module>
+    import nao
+ModuleNotFoundError: No module named 'nao'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (errors=1)

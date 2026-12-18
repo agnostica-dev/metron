@@ -1,0 +1,7 @@
+--- FAIL: TestF (0.00s)
+    f_test.go:3: x
+FAIL
+FAIL	x/a	0.003s
+ok  	x/b	(cached)
+?   	x/c	[no test files]
+FAIL

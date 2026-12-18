@@ -1,0 +1,13 @@
+=== RUN   TestA
+--- PASS: TestA (0.00s)
+=== RUN   TestF
+    f_test.go:3: x
+--- FAIL: TestF (0.00s)
+FAIL
+FAIL	x/a	0.002s
+=== RUN   TestA
+--- PASS: TestA (0.00s)
+PASS
+ok  	x/b	(cached)
+?   	x/c	[no test files]
+FAIL

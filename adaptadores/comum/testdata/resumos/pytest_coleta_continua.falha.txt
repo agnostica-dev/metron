@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /proj/py
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 7 items / 1 error
+
+test_p1.py ..                                                            [ 28%]
+test_p2.py ..                                                            [ 57%]
+test_p3.py ..                                                            [ 85%]
+test_s.py s                                                              [100%]
+
+==================================== ERRORS ====================================
+_________________________ ERROR collecting test_a0.py __________________________
+ImportError while importing test module '/proj/py/test_a0.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_a0.py:1: in <module>
+    import naoexiste
+E   ModuleNotFoundError: No module named 'naoexiste'
+=========================== short test summary info ============================
+ERROR test_a0.py
+==================== 6 passed, 1 skipped, 1 error in 0.02s =====================

@@ -1,0 +1,3 @@
+ok  	x/a	(cached)
+ok  	x/b	(cached)
+?   	x/c	[no test files]
