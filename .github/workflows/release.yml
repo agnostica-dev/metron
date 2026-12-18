@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: FSL-1.1-ALv2
+# Publica o release quando uma tag vX.Y.Z é enviada: compila os binários, gera as somas SHA-256 e cria o release.
+# Mesma versão do Go e mesmas opções da compilação local, para que os binários sejam idênticos aos testados.
+name: release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.7"
+          cache: false
+      - name: Conferir versão
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          grep -q "var versao = \"$V\"" cmd/metron/main.go || { echo "a tag $GITHUB_REF_NAME não é a versão do código"; exit 1; }
+          echo "V=$V" >> "$GITHUB_ENV"
+      - name: Compilar
+        run: |
+          mkdir -p dist
+          for alvo in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            so="${alvo%/*}"; arq="${alvo#*/}"; ext=""; [ "$so" = windows ] && ext=".exe"
+            CGO_ENABLED=0 GOOS="$so" GOARCH="$arq" go build -trimpath -buildvcs=false -ldflags "-s -w" -o "dist/metron-$V-$so-$arq$ext" ./cmd/metron
+          done
+          cp "dist/metron-$V-linux-amd64" "dist/metron-$V"
+          cd dist && sha256sum metron-* > "SHA256SUMS-$V.txt" && cat "SHA256SUMS-$V.txt"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notas.md <<FIM
+          metron.agnostica.dev $V
+
+          Instalação (Linux, Mac ou Windows com Git Bash): baixe o arquivo do seu sistema abaixo para a pasta pessoal com o nome \`metron-$V\` e rode:
+
+          \`\`\`
+          chmod +x ~/metron-$V && ~/metron-$V instalar && ~/metron-$V
+          \`\`\`
+
+          | Sistema | Arquivo |
+          |---|---|
+          | Linux (x86-64) | metron-$V ou metron-$V-linux-amd64 |
+          | Linux (ARM) | metron-$V-linux-arm64 |
+          | Mac (Intel) | metron-$V-darwin-amd64 |
+          | Mac (Apple Silicon) | metron-$V-darwin-arm64 |
+          | Windows | metron-$V-windows-amd64.exe |
+
+          Confira o arquivo com \`SHA256SUMS-$V.txt\`. Uso: LEIA-ME.md. Mudanças: HISTORICO.md. Licença FSL-1.1-ALv2.
+          FIM
+          sed -i 's/^          //' notas.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "metron.agnostica.dev $V" --notes-file notas.md --verify-tag
